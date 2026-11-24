@@ -190,6 +190,31 @@ public:
   }
 
 
+  [[nodiscard]] std::uint16_t get_sreg_value(std::uint8_t rm) const {
+    switch (rm) {
+      case 0b000: return es();
+      case 0b001: return cs();
+      case 0b010: return ss();
+      case 0b011: return ds();
+      case 0b100: return fs();
+      case 0b101: return gs();
+      default: utils::die("Unexpected register"); break;
+    }
+  }
+
+
+  void set_sreg_value(std::uint8_t rm, std::uint16_t value) {
+    switch (rm) {
+      case 0b000: es(value); break;
+      case 0b001: cs(value); break;
+      case 0b010: ss(value); break;
+      case 0b011: ds(value); break;
+      case 0b100: fs(value); break;
+      case 0b101: gs(value); break;
+      default: utils::die("Unexpected register"); break;
+    }
+  }
+
   std::uint8_t get_mem_value(std::uint8_t rm, int disp = 0) {
     switch (rm) {
       case 0b000: return peek(bx() + si() + disp);
@@ -235,6 +260,21 @@ public:
   }
 
 
+  static std::string format_sreg(std::uint8_t rm) {
+    switch (rm) {
+      case 0b000: return "es";
+      case 0b001: return "cs";
+      case 0b010: return "ss";
+      case 0b011: return "ds";
+      case 0b100: return "fs";
+      case 0b101: return "gs";
+      case 0b110: return "??";
+      case 0b111: return "??";
+      default: utils::die("Unexpected register"); break;
+    }
+  }
+
+
   static std::string format_mem_00(std::uint8_t rm) {
     switch (rm) {
       case 0b000: return "[bx+si]";
@@ -245,7 +285,7 @@ public:
       case 0b101: return "[di]";
       case 0b110: return "[bp]";
       case 0b111: return "[bx]";
-      default: utils::die("Unexpected register"); break;
+      default: utils::die("Unexpected memory access"); break;
     }
   }
 
@@ -260,7 +300,7 @@ public:
       case 0b101: return std::format("[di+{:#04x}]", disp);
       case 0b110: return std::format("[bp+{:#04x}]", disp);
       case 0b111: return std::format("[bx+{:#04x}]", disp);
-      default: utils::die("Unexpected register"); break;
+      default: utils::die("Unexpected memory access"); break;
     }
   }
 
@@ -275,7 +315,7 @@ public:
       case 0b101: return std::format("[di+{:#06x}]", disp);
       case 0b110: return std::format("[bp+{:#06x}]", disp);
       case 0b111: return std::format("[bx+{:#06x}]", disp);
-      default: utils::die("Unexpected register"); break;
+      default: utils::die("Unexpected memory access"); break;
     }
   }
 

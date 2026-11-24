@@ -13,9 +13,11 @@ namespace arch::x86 {
 
 std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> get_instructions() {
   std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> opcode_mapping {};
-  opcode_mapping.insert({0x80, std::make_unique<Mov80Instruction>()});
   opcode_mapping.insert({0x31, std::make_unique<Xor31Instruction>()});
   opcode_mapping.insert({0x32, std::make_unique<Xor32Instruction>()});
+  opcode_mapping.insert({0x80, std::make_unique<Mov80Instruction>()});
+  opcode_mapping.insert({0x8a, std::make_unique<Mov8aInstruction>()});
+  opcode_mapping.insert({0x8e, std::make_unique<Mov8eInstruction>()});
   return opcode_mapping;
 }
 
