@@ -1,5 +1,6 @@
 module;
 #include <cstdint>
+#include <format>
 #include <vector>
 export module arch.x86.cpu;
 
@@ -109,8 +110,11 @@ public:
   void gs(std::uint16_t value) { _edi.set(value); }
 
 
-  std::uint32_t ip() { return _ip.get(); };
+  [[nodiscard]] std::uint32_t ip() const { return _ip.get(); };
+  void ip(std::uint32_t value) { _ip.set(value); };
   void inc_ip() { _ip.set(_ip.get() + 1); }
+
+
   [[nodiscard]] std::uint8_t get_mem_byte() const { return _memory.at(_ip.get()); }
   [[nodiscard]] std::uint16_t get_mem_word() const {
     auto lo = _memory.at(_ip.get());
@@ -123,10 +127,10 @@ public:
   void memory(const std::vector<std::uint8_t>& value) { _memory = value; }
 
 
-  std::uint8_t peek(uint32_t address) const { return _memory.at(address); }
+  [[nodiscard]] std::uint8_t peek(uint32_t address) const { return _memory.at(address); }
 
 
-  std::uint8_t get_reg_value_8(std::uint8_t rm) const {
+  [[nodiscard]] std::uint8_t get_reg_value_8(std::uint8_t rm) const {
     switch (rm) {
       case 0b000: return al();
       case 0b001: return cl();
@@ -156,7 +160,7 @@ public:
   }
 
 
-  std::uint16_t get_reg_value_16(std::uint8_t rm) const {
+  [[nodiscard]] std::uint16_t get_reg_value_16(std::uint8_t rm) const {
     switch (rm) {
       case 0b000: return ax();
       case 0b001: return cx();
@@ -197,6 +201,81 @@ public:
       case 0b110: return peek(bp() + disp);
       case 0b111: return peek(bx() + disp);
       default: utils::die("Unexpected memory access"); break;
+    }
+  }
+
+
+  static std::string format_rm_8(std::uint8_t rm) {
+    switch (rm) {
+      case 0b000: return "al";
+      case 0b001: return "cl";
+      case 0b010: return "dl";
+      case 0b011: return "bl";
+      case 0b100: return "ah";
+      case 0b101: return "ch";
+      case 0b110: return "dh";
+      case 0b111: return "bh";
+      default: utils::die("Unexpected register"); break;
+    }
+  }
+
+
+  static std::string format_rm_16(std::uint8_t rm) {
+    switch (rm) {
+      case 0b000: return "ax";
+      case 0b001: return "cx";
+      case 0b010: return "dx";
+      case 0b011: return "bx";
+      case 0b100: return "sp";
+      case 0b101: return "bp";
+      case 0b110: return "si";
+      case 0b111: return "di";
+      default: utils::die("Unexpected register"); break;
+    }
+  }
+
+
+  static std::string format_mem_00(std::uint8_t rm) {
+    switch (rm) {
+      case 0b000: return "[bx+si]";
+      case 0b001: return "[bx+di]";
+      case 0b010: return "[bp+si]";
+      case 0b011: return "[bp+di]";
+      case 0b100: return "[si]";
+      case 0b101: return "[di]";
+      case 0b110: return "[bp]";
+      case 0b111: return "[bx]";
+      default: utils::die("Unexpected register"); break;
+    }
+  }
+
+
+  static std::string format_mem_01(std::uint8_t rm, std::uint8_t disp) {
+    switch (rm) {
+      case 0b000: return std::format("[bx+si+{:#04x}]", disp);
+      case 0b001: return std::format("[bx+di+{:#04x}]", disp);
+      case 0b010: return std::format("[bp+si+{:#04x}]", disp);
+      case 0b011: return std::format("[bp+di+{:#04x}]", disp);
+      case 0b100: return std::format("[si+{:#04x}]", disp);
+      case 0b101: return std::format("[di+{:#04x}]", disp);
+      case 0b110: return std::format("[bp+{:#04x}]", disp);
+      case 0b111: return std::format("[bx+{:#04x}]", disp);
+      default: utils::die("Unexpected register"); break;
+    }
+  }
+
+
+  static std::string format_mem_10(std::uint8_t rm, std::uint16_t disp) {
+    switch (rm) {
+      case 0b000: return std::format("[bx+si+{:#06x}]", disp);
+      case 0b001: return std::format("[bx+di+{:#06x}]", disp);
+      case 0b010: return std::format("[bp+si+{:#06x}]", disp);
+      case 0b011: return std::format("[bp+di+{:#06x}]", disp);
+      case 0b100: return std::format("[si+{:#06x}]", disp);
+      case 0b101: return std::format("[di+{:#06x}]", disp);
+      case 0b110: return std::format("[bp+{:#06x}]", disp);
+      case 0b111: return std::format("[bx+{:#06x}]", disp);
+      default: utils::die("Unexpected register"); break;
     }
   }
 

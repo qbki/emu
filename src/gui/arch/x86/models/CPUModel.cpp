@@ -1,5 +1,7 @@
 #include "CPUModel.h"
 #include <memory>
+#include <vector>
+#include <print>
 
 import arch.x86.cpu;
 import arch.x86.utils.tick;
@@ -289,6 +291,21 @@ CPUModel::setGs(std::uint16_t value) {
 void
 CPUModel::tick() {
   arch::x86::tick(*_cpu);
+}
+
+
+void
+CPUModel::loadBinary(QByteArray content)
+{
+  std::vector<std::uint8_t> data(content.begin(), content.end());
+  _cpu->memory(data);
+
+  auto list = arch::x86::format(*_cpu);
+  for (auto& item : list) {
+    auto str = std::get<2>(item);
+    std::println("{}", str);
+  }
+  _cpu->ip(0);
 }
 
 }

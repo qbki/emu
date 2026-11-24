@@ -55,6 +55,8 @@ qt_add_qml_module(${PROJECT_NAME}
   SOURCES
     src/gui/arch/x86/models/CPUModel.h
     src/gui/arch/x86/models/CPUModel.cpp
+    src/gui/utils/FS.h
+    src/gui/utils/FS.cpp
     src/gui/utils/theme.h
   QML_FILES
     src/gui/arch/x86/components/CPU.qml

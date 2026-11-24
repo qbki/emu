@@ -4,6 +4,8 @@
 #include <QObject>
 #include <QtQml>
 #include <QPointer>
+#include <qobject.h>
+#include <qtmetamacros.h>
 
 namespace arch::x86 { class CPU; }
 
@@ -87,6 +89,7 @@ public:
   arch::x86::CPU& cpu();
 
   Q_INVOKABLE void tick();
+  Q_INVOKABLE void loadBinary(QByteArray content);
 
 signals:
   void eaxChanged(std::uint32_t value);
