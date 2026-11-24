@@ -15,9 +15,24 @@ std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> get_instructions
   std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> opcode_mapping {};
   opcode_mapping.insert({0x31, std::make_unique<Xor31Instruction>()});
   opcode_mapping.insert({0x32, std::make_unique<Xor32Instruction>()});
-  opcode_mapping.insert({0x80, std::make_unique<Mov80Instruction>()});
   opcode_mapping.insert({0x8a, std::make_unique<Mov8aInstruction>()});
   opcode_mapping.insert({0x8e, std::make_unique<Mov8eInstruction>()});
+  opcode_mapping.insert({0xb0, std::make_unique<MovB0Instruction>()});
+  opcode_mapping.insert({0xb1, std::make_unique<MovB1Instruction>()});
+  opcode_mapping.insert({0xb2, std::make_unique<MovB2Instruction>()});
+  opcode_mapping.insert({0xb3, std::make_unique<MovB3Instruction>()});
+  opcode_mapping.insert({0xb4, std::make_unique<MovB4Instruction>()});
+  opcode_mapping.insert({0xb5, std::make_unique<MovB5Instruction>()});
+  opcode_mapping.insert({0xb6, std::make_unique<MovB6Instruction>()});
+  opcode_mapping.insert({0xb7, std::make_unique<MovB7Instruction>()});
+  opcode_mapping.insert({0xb8, std::make_unique<MovB8Instruction>()});
+  opcode_mapping.insert({0xb9, std::make_unique<MovB9Instruction>()});
+  opcode_mapping.insert({0xba, std::make_unique<MovBaInstruction>()});
+  opcode_mapping.insert({0xbb, std::make_unique<MovBbInstruction>()});
+  opcode_mapping.insert({0xbc, std::make_unique<MovBcInstruction>()});
+  opcode_mapping.insert({0xbd, std::make_unique<MovBdInstruction>()});
+  opcode_mapping.insert({0xbe, std::make_unique<MovBeInstruction>()});
+  opcode_mapping.insert({0xbf, std::make_unique<MovBfInstruction>()});
   return opcode_mapping;
 }
 
