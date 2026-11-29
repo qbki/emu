@@ -6,6 +6,7 @@ export module arch.x86.utils.tick;
 
 import arch.x86.cpu;
 import arch.x86.instruction;
+import arch.x86.int_instructions;
 import arch.x86.mov_instructions;
 import arch.x86.xor_instructions;
 
@@ -33,6 +34,7 @@ std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> get_instructions
   opcode_mapping.insert({0xbd, std::make_unique<MovBdInstruction>()});
   opcode_mapping.insert({0xbe, std::make_unique<MovBeInstruction>()});
   opcode_mapping.insert({0xbf, std::make_unique<MovBfInstruction>()});
+  opcode_mapping.insert({0xcd, std::make_unique<IntCdInstruction>()});
   return opcode_mapping;
 }
 
