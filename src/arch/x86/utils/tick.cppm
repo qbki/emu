@@ -6,6 +6,7 @@ export module arch.x86.utils.tick;
 
 import arch.x86.cpu;
 import arch.x86.instruction;
+import arch.x86.call_instructions;
 import arch.x86.int_instructions;
 import arch.x86.mov_instructions;
 import arch.x86.xor_instructions;
@@ -35,6 +36,7 @@ std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> get_instructions
   opcode_mapping.insert({0xbe, std::make_unique<MovBeInstruction>()});
   opcode_mapping.insert({0xbf, std::make_unique<MovBfInstruction>()});
   opcode_mapping.insert({0xcd, std::make_unique<IntCdInstruction>()});
+  opcode_mapping.insert({0xe8, std::make_unique<CallE8Instruction>()});
   return opcode_mapping;
 }
 
@@ -61,7 +63,9 @@ std::vector<Instruction::OutFormat> format(CPU& cpu) {
     if (opcode_mapping.contains(opcode)) {
       result.push_back(opcode_mapping.at(opcode)->format(cpu));
     } else {
-      result.emplace_back(cpu.ip(), 1, std::format("db {:#04x}", cpu.get_mem_byte()));
+      result.emplace_back(cpu.ip(),
+                          std::vector<std::uint8_t> {cpu.get_mem_byte()},
+                          std::format("db {:#04x}", cpu.get_mem_byte()));
       cpu.inc_ip();
     }
   }

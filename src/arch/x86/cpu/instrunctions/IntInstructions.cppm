@@ -33,6 +33,7 @@ public:
             // noop;
             break;
         }
+        break;
       default:
         utils::die(std::format("Instruction 'int {:#04x}' is not implemented", code));
         break;
@@ -47,7 +48,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("int {:#04x}", value)};
   };
 };

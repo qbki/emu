@@ -1,7 +1,9 @@
 module;
+#include <algorithm>
 #include <cstdint>
 #include <format>
 #include <vector>
+#include <cmath>
 export module arch.x86.cpu;
 
 import utils.setter;
@@ -12,6 +14,13 @@ namespace arch::x86 {
 export
 class CPU {
 public:
+  static const std::size_t MBR_START {0x7C00};
+
+  CPU() {
+    _memory.resize(1024 * 1024);
+    _ip.set(MBR_START);
+  }
+
   [[nodiscard]] std::uint32_t eax() const { return _eax.get(); }
   void eax(std::uint32_t value) { _eax.set(value); }
 
@@ -123,8 +132,29 @@ public:
   }
 
 
+  std::uint16_t pop_stack_16() {
+    _esp.set(_esp.get() - 2);
+    auto a = _memory.at(_esp.get() + 0);
+    auto b = _memory.at(_esp.get() + 1);
+    return  (b << 8) | a;
+  }
+
+  void push_stack_16(std::uint16_t value) {
+    _memory.at(_esp.get() + 0) = value >> 8;
+    _memory.at(_esp.get() + 1) = value & 0xffff;
+    _esp.set(_esp.get() - 2);
+  }
+
+
   std::vector<std::uint8_t>& memory() { return _memory; }
   void memory(const std::vector<std::uint8_t>& value) { _memory = value; }
+
+
+  void load_mbr(const std::vector<std::uint8_t>& data) {
+    const unsigned long base_mbr_size = 512ul;
+    auto end = std::min(data.size(), base_mbr_size);
+    std::copy(data.begin(), data.begin() + end, _memory.begin() + MBR_START);
+  }
 
 
   [[nodiscard]] std::uint8_t peek(uint32_t address) const { return _memory.at(address); }
@@ -337,6 +367,11 @@ public:
   utils::Setter<std::uint16_t>& setter_fs() { return _fs; };
   utils::Setter<std::uint16_t>& setter_gs() { return _gs; };
 
+  utils::Setter<std::uint32_t>& setter_ip() { return _ip; };
+
+  std::vector<std::uint8_t> get_opcodes(std::uint32_t start_address, int size) {
+    return {_memory.begin() + start_address, _memory.begin() + start_address + size};
+  }
 
 private:
   static std::uint16_t get_xs(const utils::Setter<std::uint32_t>& setter) {

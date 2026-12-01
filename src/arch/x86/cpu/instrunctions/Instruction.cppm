@@ -1,5 +1,7 @@
 module;
+#include <cstdint>
 #include <string>
+#include <vector>
 export module arch.x86.instruction;
 
 import arch.x86.cpu;
@@ -11,9 +13,9 @@ export
 class Instruction {
 public:
   /**
-   * Start address, size and instruction string
+   * Start address, opcodes, and instruction string
    */
-  using OutFormat = std::tuple<std::uint64_t, std::uint8_t, std::string>;
+  using OutFormat = std::tuple<std::uint64_t, std::vector<std::uint8_t>, std::string>;
 
   Instruction() = default;
   Instruction(const Instruction&) = default;
@@ -24,7 +26,6 @@ public:
 
   virtual void execute(CPU& cpu) const = 0;
   [[nodiscard]] virtual OutFormat format(CPU& cpu) const = 0;
-
 };
 
 }

@@ -13,9 +13,6 @@ CPUModel::CPUModel(QObject *parent)
   : QObject(parent)
   , _cpu(std::make_unique<arch::x86::CPU>())
 {
-  _cpu->memory({0x80, 42, 0x32, 0x04, 42});
-  _cpu->si(4);
-
   auto eax_fn = std::make_shared<std::function<void(std::uint32_t)>>(
     [this](auto value) { this->eaxChanged(value); }
   );
@@ -85,6 +82,11 @@ CPUModel::CPUModel(QObject *parent)
     [this](auto value) { this->gsChanged(value); }
   );
   _cpu->setter_gs().add(gs_fn);
+
+  auto ip_fn = std::make_shared<std::function<void(std::uint32_t)>>(
+    [this](auto value) { this->ipChanged(value); }
+  );
+  _cpu->setter_ip().add(ip_fn);
 }
 
 
@@ -288,6 +290,20 @@ CPUModel::setGs(std::uint16_t value) {
 }
 
 
+std::uint32_t
+CPUModel::ip() const {
+  return _cpu->ip();
+}
+
+
+void
+CPUModel::setIp(std::uint32_t value) {
+  if (value == _cpu->ip()) return;
+  _cpu->ip(value);
+  ipChanged(_cpu->ip());
+}
+
+
 void
 CPUModel::tick() {
   arch::x86::tick(*_cpu);
@@ -298,14 +314,7 @@ void
 CPUModel::loadBinary(QByteArray content)
 {
   std::vector<std::uint8_t> data(content.begin(), content.end());
-  _cpu->memory(data);
-
-  auto list = arch::x86::format(*_cpu);
-  for (auto& item : list) {
-    auto str = std::get<2>(item);
-    std::println("{}", str);
-  }
-  _cpu->ip(0);
+  _cpu->load_mbr(data);
 }
 
 }

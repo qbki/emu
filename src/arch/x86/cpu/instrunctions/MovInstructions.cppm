@@ -73,7 +73,7 @@ public:
     switch (mod) {
       case 0b00: {
         return {start_address,
-                3,
+                cpu.get_opcodes(start_address, 3),
                 std::format("mov {}, {}", CPU::format_rm_8(rm_a), CPU::format_mem_00(rm_b))};
         break;
       }
@@ -81,7 +81,7 @@ public:
         auto disp = cpu.get_mem_byte();
         cpu.inc_ip();
         return {start_address,
-                4,
+                cpu.get_opcodes(start_address, 4),
                 std::format("mov {}, {}", CPU::format_rm_8(rm_a), CPU::format_mem_01(rm_b, disp))};
         break;
       }
@@ -90,13 +90,13 @@ public:
         cpu.inc_ip();
         cpu.inc_ip();
         return {start_address,
-                5,
+                cpu.get_opcodes(start_address, 5),
                 std::format("mov {}, {}", CPU::format_rm_8(rm_a), CPU::format_mem_10(rm_b, disp))};
         break;
       }
       case 0b11: {
         return {start_address,
-                3,
+                cpu.get_opcodes(start_address, 3),
                 std::format("mov {}, {}", CPU::format_rm_8(rm_a), CPU::format_rm_8(rm_b))};
         break;
       }
@@ -170,7 +170,7 @@ public:
     switch (mod) {
       case 0b00: {
         return {start_address,
-                3,
+                cpu.get_opcodes(start_address, 3),
                 std::format("mov {}, {}", CPU::format_sreg(rm_a), CPU::format_mem_00(rm_b))};
         break;
       }
@@ -178,7 +178,7 @@ public:
         auto disp = cpu.get_mem_byte();
         cpu.inc_ip();
         return {start_address,
-                4,
+                cpu.get_opcodes(start_address, 4),
                 std::format("mov {}, {}", CPU::format_sreg(rm_a), CPU::format_mem_01(rm_b, disp))};
         break;
       }
@@ -187,13 +187,13 @@ public:
         cpu.inc_ip();
         cpu.inc_ip();
         return {start_address,
-                5,
+                cpu.get_opcodes(start_address, 5),
                 std::format("mov {}, {}", CPU::format_sreg(rm_a), CPU::format_mem_10(rm_b, disp))};
         break;
       }
       case 0b11: {
         return {start_address,
-                3,
+                cpu.get_opcodes(start_address, 3),
                 std::format("mov {}, {}", CPU::format_sreg(rm_a), CPU::format_rm_16(rm_b))};
         break;
       }
@@ -227,7 +227,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov al, {:#04x}", value)};
   };
 };
@@ -255,7 +255,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov cl, {:#04x}", value)};
   };
 };
@@ -283,7 +283,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov dl, {:#04x}", value)};
   };
 };
@@ -311,7 +311,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov bl, {:#04x}", value)};
   };
 };
@@ -339,7 +339,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov ah, {:#04x}", value)};
   };
 };
@@ -367,7 +367,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov ch, {:#04x}", value)};
   };
 };
@@ -395,7 +395,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov dh, {:#04x}", value)};
   };
 };
@@ -423,7 +423,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov bh, {:#04x}", value)};
   };
 };
@@ -453,7 +453,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov ax, {:#06x}", value)};
   };
 };
@@ -483,7 +483,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov cx, {:#06x}", value)};
   };
 };
@@ -513,7 +513,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov dx, {:#06x}", value)};
   };
 };
@@ -543,7 +543,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov bx, {:#06x}", value)};
   };
 };
@@ -573,7 +573,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov sp, {:#06x}", value)};
   };
 };
@@ -603,7 +603,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov bp, {:#06x}", value)};
   };
 };
@@ -633,7 +633,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov si, {:#06x}", value)};
   };
 };
@@ -663,7 +663,7 @@ public:
     cpu.inc_ip(); // Next opcode
 
     return {start_address,
-            2,
+            cpu.get_opcodes(start_address, 2),
             std::format("mov di, {:#06x}", value)};
   };
 };

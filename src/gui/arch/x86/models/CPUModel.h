@@ -4,7 +4,6 @@
 #include <QObject>
 #include <QtQml>
 #include <QPointer>
-#include <qobject.h>
 #include <qtmetamacros.h>
 
 namespace arch::x86 { class CPU; }
@@ -31,6 +30,8 @@ class CPUModel : public QObject {
   Q_PROPERTY(std::uint16_t es READ es WRITE setEs NOTIFY esChanged)
   Q_PROPERTY(std::uint16_t fs READ fs WRITE setFs NOTIFY fsChanged)
   Q_PROPERTY(std::uint16_t gs READ gs WRITE setGs NOTIFY gsChanged)
+
+  Q_PROPERTY(std::uint32_t ip READ ip WRITE setIp NOTIFY ipChanged)
 
 public:
   CPUModel(QObject *parent = nullptr);
@@ -85,6 +86,8 @@ public:
   [[nodiscard]] std::uint16_t gs() const;
   void setGs(std::uint16_t v);
 
+  [[nodiscard]] std::uint32_t ip() const;
+  void setIp(std::uint32_t v);
 
   arch::x86::CPU& cpu();
 
@@ -108,6 +111,8 @@ signals:
   void esChanged(std::uint16_t value);
   void fsChanged(std::uint16_t value);
   void gsChanged(std::uint16_t value);
+
+  void ipChanged(std::uint32_t value);
 
 private:
   std::unique_ptr<arch::x86::CPU> _cpu;

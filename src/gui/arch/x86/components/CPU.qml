@@ -8,6 +8,29 @@ Item {
 
   id: root
 
+  function tick() {
+    eaxId.reset();
+    ebxId.reset();
+    ecxId.reset();
+    edxId.reset();
+
+    esiId.reset();
+    ediId.reset();
+    ebpId.reset();
+    espId.reset();
+
+    csId.reset();
+    dsId.reset();
+    ssId.reset();
+    esId.reset();
+    fsId.reset();
+    gsId.reset();
+
+    ipId.reset();
+
+    root.model.tick();
+  }
+
   component Register : RowLayout {
     property string caption;
     property var value;
@@ -82,16 +105,19 @@ Item {
       }
 
       Register{
+        id: ebxId
         caption: "EBX"
         value: root.model.ebx
       }
 
       Register{
+        id: ecxId
         caption: "ECX"
         value: root.model.ecx
       }
 
       Register{
+        id: edxId
         caption: "EDX"
         value: root.model.edx
       }
@@ -99,21 +125,25 @@ Item {
 
     ColumnLayout {
       Register{
+        id: esiId
         caption: "ESI"
         value: root.model.esi
       }
 
       Register{
+        id: ediId
         caption: "EDI"
         value: root.model.edi
       }
 
       Register{
+        id: ebpId
         caption: "EBP"
         value: root.model.ebp
       }
 
       Register{
+        id: espId
         caption: "ESP"
         value: root.model.esp
       }
@@ -121,49 +151,54 @@ Item {
 
     ColumnLayout {
       Register{
+        id: csId
         caption: "CS"
         value: root.model.cs
         size: 4
       }
 
       Register{
+        id: dsId
         caption: "DS"
         value: root.model.ds
         size: 4
       }
 
       Register{
+        id: ssId
         caption: "SS"
         value: root.model.ss
         size: 4
       }
 
       Register{
+        id: esId
         caption: "ES"
         value: root.model.es
         size: 4
       }
 
       Register{
+        id: fsId
         caption: "FS"
         value: root.model.fs
         size: 4
       }
 
       Register{
+        id: gsId
         caption: "GS"
         value: root.model.gs
         size: 4
       }
     }
 
-    Button {
-      text: "Tick"
-      onClicked: () => {
-        eaxId.reset();
-        root.model.tick();
+    ColumnLayout {
+      Register{
+        id: ipId
+        caption: "IP"
+        value: root.model.ip
       }
     }
   }
 }
-
