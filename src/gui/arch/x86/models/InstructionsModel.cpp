@@ -74,8 +74,7 @@ std::uint32_t InstructionsModel::quickSearch(std::uint32_t search_value) {
   int result = 0;
   for (auto& item : _data) {
     auto sstart = std::get<0>(item);
-    auto send = sstart + std::get<1>(item).size();
-    if (search_value >= sstart && search_value < send) {
+    if (search_value == sstart) {
       return result;
     }
     result++;

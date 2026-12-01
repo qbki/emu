@@ -67,7 +67,7 @@ TableView {
   }
 
   function select(index) {
-    selector.select(index, ItemSelectionModel.ClearAndSelect);
+    selector.select(index, ItemSelectionModel.ClearAndSelect | ItemSelectionModel.Rows);
   }
 
   ScrollBar.vertical: ScrollBar { policy: ScrollBar.AlwaysOn }
