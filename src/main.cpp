@@ -8,6 +8,10 @@ int main(int argc, char* argv[]) {
   qputenv("FONTCONFIG_PATH", "/etc/fonts");
 
   QGuiApplication app(argc, argv);
+  app.setOrganizationName("qbki");
+  app.setOrganizationDomain("qbki");
+  app.setApplicationName("qbki-emu");
+
   QQmlApplicationEngine engine;
   const QUrl url(QStringLiteral("qrc:/qt/qml/App/src/gui/Main.qml"));
 

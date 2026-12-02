@@ -1,3 +1,4 @@
+import QtCore
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
@@ -18,19 +19,36 @@ ApplicationWindow {
         text: "Open"
         onTriggered: fileDialog.open()
       }
-    }
 
+      Menu {
+        id: recentFilesMenu
+        title: "Recent"
 
-    Menu {
-      title: "Tick"
-
-      MenuItem {
-        text: "Tick"
-        onTriggered: cpu_model.tick();
+        Instantiator {
+          model: settings.recentFiles
+          delegate: MenuItem {
+            text: new URL(modelData).pathname
+            contentItem: Text {
+                text: parent.text
+                elide: Text.ElideLeft
+            }
+            onTriggered: () => {
+              const content = FS.loadBinary(modelData);
+              cpuModel.loadBinary(content);
+              instructionsModel.loadBinary(content);
+            }
+          }
+          onObjectAdded: (index, object) => recentFilesMenu.insertItem(index, object)
+          onObjectRemoved: (index, object) => recentFilesMenu.removeItem(object)
+        }
       }
     }
   }
 
+  Settings {
+    id: settings
+    property var recentFiles: []
+  }
 
   CPUModel {
     id: cpuModel
@@ -84,6 +102,9 @@ ApplicationWindow {
       const content = FS.loadBinary(fileDialog.selectedFile);
       cpuModel.loadBinary(content);
       instructionsModel.loadBinary(content);
+      const selectedFileStr = fileDialog.selectedFile.toString();
+      const filtered = [...settings.recentFiles].filter((v) => v != selectedFileStr)
+      settings.recentFiles = [selectedFileStr, ...filtered];
     }
   }
 }
