@@ -9,6 +9,7 @@ import arch.x86.instruction;
 import arch.x86.call_instructions;
 import arch.x86.int_instructions;
 import arch.x86.mov_instructions;
+import arch.x86.push_instructions;
 import arch.x86.xor_instructions;
 
 namespace arch::x86 {
@@ -17,6 +18,14 @@ std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> get_instructions
   std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> opcode_mapping {};
   opcode_mapping.insert({0x31, std::make_unique<Xor31Instruction>()});
   opcode_mapping.insert({0x32, std::make_unique<Xor32Instruction>()});
+  opcode_mapping.insert({0x50, std::make_unique<Push50Instruction>()});
+  opcode_mapping.insert({0x51, std::make_unique<Push51Instruction>()});
+  opcode_mapping.insert({0x52, std::make_unique<Push52Instruction>()});
+  opcode_mapping.insert({0x53, std::make_unique<Push53Instruction>()});
+  opcode_mapping.insert({0x54, std::make_unique<Push54Instruction>()});
+  opcode_mapping.insert({0x55, std::make_unique<Push55Instruction>()});
+  opcode_mapping.insert({0x56, std::make_unique<Push56Instruction>()});
+  opcode_mapping.insert({0x57, std::make_unique<Push57Instruction>()});
   opcode_mapping.insert({0x8a, std::make_unique<Mov8aInstruction>()});
   opcode_mapping.insert({0x8e, std::make_unique<Mov8eInstruction>()});
   opcode_mapping.insert({0xb0, std::make_unique<MovB0Instruction>()});
