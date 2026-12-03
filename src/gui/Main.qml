@@ -56,6 +56,7 @@ ApplicationWindow {
 
   InstructionsModel {
     id: instructionsModel
+    cpuModel: cpuModel
   }
 
   RowLayout {
@@ -91,6 +92,13 @@ ApplicationWindow {
           const currentIp = instructionsModel.find(cpuModel.ip);
           instructionsView.positionViewAtRow(currentIp.row, TableView.AlignVCenter);
           instructionsView.select(instructionsView.index(currentIp.row, 0));
+        }
+      }
+
+      Button {
+        text: "Update Mem."
+        onClicked: () => {
+          instructionsModel.updateMemory();
         }
       }
     }

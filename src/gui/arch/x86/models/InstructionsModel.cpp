@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "InstructionsModel.h"
+#include "CPUModel.h"
 
 import arch.x86.utils.tick;
 import arch.x86.cpu;
@@ -58,6 +59,20 @@ QHash<int, QByteArray> InstructionsModel::roleNames() const {
 }
 
 
+CPUModel* InstructionsModel::cpuModel() const {
+  return _cpuModel;
+}
+
+
+void InstructionsModel::setCpuModel(CPUModel* value) {
+  if (_cpuModel == value) {
+    return;
+  }
+  _cpuModel = value;
+  emit cpuModelChanged();
+}
+
+
 void InstructionsModel::loadBinary(QByteArray content) {
   beginResetModel();
   std::vector<std::uint8_t> data(content.begin(), content.end());
@@ -65,6 +80,21 @@ void InstructionsModel::loadBinary(QByteArray content) {
   cpu.ip(0);
   cpu.load_mbr(data);
   _data = arch::x86::format(cpu);
+  endResetModel();
+}
+
+
+void InstructionsModel::updateMemory() {
+  if (_cpuModel.isNull()) {
+    return;
+  }
+
+  beginResetModel();
+  auto& cpu = _cpuModel->cpu();
+  auto saved_ip = cpu.ip();
+  cpu.ip(0);
+  _data = arch::x86::format(cpu);
+  cpu.ip(saved_ip);
   endResetModel();
 }
 

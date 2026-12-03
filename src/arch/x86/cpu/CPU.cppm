@@ -150,6 +150,10 @@ public:
   void memory(const std::vector<std::uint8_t>& value) { _memory = value; }
 
 
+  std::vector<std::uint8_t>& drive() { return _drive; }
+  void drive(const std::vector<std::uint8_t>& value) { _drive = value; }
+
+
   void load_mbr(const std::vector<std::uint8_t>& data) {
     const unsigned long base_mbr_size = 512ul;
     auto end = std::min(data.size(), base_mbr_size);
@@ -419,6 +423,7 @@ private:
   utils::Setter<std::uint32_t> _flags;
 
   std::vector<std::uint8_t> _memory {};
+  std::vector<std::uint8_t> _drive {};
 };
 
 }
