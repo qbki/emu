@@ -11,6 +11,7 @@ import arch.x86.int_instructions;
 import arch.x86.mov_instructions;
 import arch.x86.pop_instructions;
 import arch.x86.push_instructions;
+import arch.x86.ret_instructions;
 import arch.x86.xor_instructions;
 
 namespace arch::x86 {
@@ -53,6 +54,7 @@ std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> get_instructions
   opcode_mapping.insert({0xbd, std::make_unique<MovBdInstruction>()});
   opcode_mapping.insert({0xbe, std::make_unique<MovBeInstruction>()});
   opcode_mapping.insert({0xbf, std::make_unique<MovBfInstruction>()});
+  opcode_mapping.insert({0xc3, std::make_unique<RetC3Instruction>()});
   opcode_mapping.insert({0xcd, std::make_unique<IntCdInstruction>()});
   opcode_mapping.insert({0xe8, std::make_unique<CallE8Instruction>()});
   return opcode_mapping;

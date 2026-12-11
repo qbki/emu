@@ -133,15 +133,15 @@ public:
 
 
   std::uint16_t pop_stack_16() {
-    _esp.set(_esp.get() - 2);
+    _esp.set(_esp.get() + 2);
     auto a = _memory.at(_esp.get() + 0);
     auto b = _memory.at(_esp.get() + 1);
-    return  (b << 8) | a;
+    return  (a << 8) | b;
   }
 
   void push_stack_16(std::uint16_t value) {
     _memory.at(_esp.get() + 0) = value >> 8;
-    _memory.at(_esp.get() + 1) = value & 0xffff;
+    _memory.at(_esp.get() + 1) = value & 0xff;
     _esp.set(_esp.get() - 2);
   }
 
