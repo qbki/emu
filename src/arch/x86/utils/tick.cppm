@@ -8,6 +8,7 @@ import arch.x86.cpu;
 import arch.x86.instruction;
 import arch.x86.call_instructions;
 import arch.x86.int_instructions;
+import arch.x86.jmpf_instructions;
 import arch.x86.mov_instructions;
 import arch.x86.pop_instructions;
 import arch.x86.push_instructions;
@@ -57,6 +58,7 @@ std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> get_instructions
   opcode_mapping.insert({0xc3, std::make_unique<RetC3Instruction>()});
   opcode_mapping.insert({0xcd, std::make_unique<IntCdInstruction>()});
   opcode_mapping.insert({0xe8, std::make_unique<CallE8Instruction>()});
+  opcode_mapping.insert({0xea, std::make_unique<JmpfEaInstruction>()});
   return opcode_mapping;
 }
 
