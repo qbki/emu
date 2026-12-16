@@ -78,9 +78,9 @@ ApplicationWindow {
 
     ColumnLayout {
       Button {
-        text: "To MBR"
+        text: "To COM"
         onClicked: function () {
-          const currentIp = instructionsModel.find(0x7C00);
+          const currentIp = instructionsModel.find(0x0100);
           instructionsView.positionViewAtRow(currentIp.row, TableView.AlignVCenter);
         }
       }

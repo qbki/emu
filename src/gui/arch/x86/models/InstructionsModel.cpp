@@ -78,7 +78,7 @@ void InstructionsModel::loadBinary(QByteArray content) {
   std::vector<std::uint8_t> data(content.begin(), content.end());
   arch::x86::CPU cpu {};
   cpu.ip(0);
-  cpu.load_mbr(data);
+  cpu.load_com(data);
   _data = arch::x86::format(cpu);
   endResetModel();
 }

@@ -15,10 +15,11 @@ export
 class CPU {
 public:
   static const std::size_t MBR_START {0x7C00};
+  static const std::size_t COM_START {0x0100};
 
   CPU() {
     _memory.resize(1024 * 1024);
-    _ip.set(MBR_START);
+    _ip.set(COM_START);
   }
 
   [[nodiscard]] std::uint32_t eax() const { return _eax.get(); }
@@ -152,6 +153,12 @@ public:
 
   std::vector<std::uint8_t>& drive() { return _drive; }
   void drive(const std::vector<std::uint8_t>& value) { _drive = value; }
+
+
+  void load_com(const std::vector<std::uint8_t>& data) {
+    auto end = std::min(data.size(), _memory.size() - COM_START);
+    std::copy(data.begin(), data.begin() + end, _memory.begin() + COM_START);
+  }
 
 
   void load_mbr(const std::vector<std::uint8_t>& data) {

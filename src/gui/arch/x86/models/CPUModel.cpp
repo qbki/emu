@@ -319,7 +319,7 @@ void
 CPUModel::loadBinary(QByteArray content)
 {
   std::vector<std::uint8_t> data(content.begin(), content.end());
-  _cpu->load_mbr(data);
+  _cpu->load_com(data);
   _cpu->drive(data);
 }
 
