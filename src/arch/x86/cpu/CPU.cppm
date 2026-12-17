@@ -171,6 +171,12 @@ public:
 
   [[nodiscard]] std::uint8_t peek(uint32_t address) const { return _memory.at(address); }
 
+  [[nodiscard]] std::uint16_t peek_16(uint32_t address) const {
+    auto a = _memory.at(address + 1);
+    auto b = _memory.at(address);
+    return (static_cast<std::uint8_t>(a) << 8) | b;
+  }
+
 
   [[nodiscard]] std::uint8_t get_reg_value_8(std::uint8_t rm) const {
     switch (rm) {
@@ -267,6 +273,21 @@ public:
       case 0b101: return peek(di() + disp);
       case 0b110: return peek(bp() + disp);
       case 0b111: return peek(bx() + disp);
+      default: utils::die("Unexpected memory access"); break;
+    }
+  }
+
+
+  std::uint8_t get_mem_value_16(std::uint8_t rm, int disp = 0) {
+    switch (rm) {
+      case 0b000: return peek_16(bx() + si() + disp);
+      case 0b001: return peek_16(bx() + di() + disp);
+      case 0b010: return peek_16(bp() + si() + disp);
+      case 0b011: return peek_16(bp() + di() + disp);
+      case 0b100: return peek_16(si() + disp);
+      case 0b101: return peek_16(di() + disp);
+      case 0b110: return peek_16(bp() + disp);
+      case 0b111: return peek_16(bx() + disp);
       default: utils::die("Unexpected memory access"); break;
     }
   }
