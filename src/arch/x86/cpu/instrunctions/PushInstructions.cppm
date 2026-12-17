@@ -1,3 +1,5 @@
+module;
+#include <format>
 export module arch.x86.push_instructions;
 
 import arch.x86.cpu;
@@ -187,6 +189,35 @@ public:
     return {start_address,
             cpu.get_opcodes(start_address, 1),
             "push di"};
+  };
+};
+
+
+/**
+ * Opcode: 68
+ * Instruction: PUSH imm16/32
+ */
+export
+class Push68Instruction : public Instruction {
+public:
+  void execute(CPU& cpu) const override {
+    cpu.inc_ip(); // value
+    auto value = cpu.get_mem_word();
+    cpu.push_stack_16(value);
+    cpu.inc_ip();
+    cpu.inc_ip(); // Next opcode
+  }
+
+
+  [[nodiscard]] OutFormat format(CPU& cpu) const override {
+    auto start_address = cpu.ip();
+    cpu.inc_ip(); // value
+    auto value = cpu.get_mem_word();
+    cpu.inc_ip();
+    cpu.inc_ip(); // Next opcode
+    return {start_address,
+            cpu.get_opcodes(start_address, 3),
+            std::format("push {:#06x}", value)};
   };
 };
 }

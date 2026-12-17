@@ -37,6 +37,7 @@ std::unordered_map<std::uint32_t, std::unique_ptr<Instruction>> get_instructions
   opcode_mapping.insert({0x5d, std::make_unique<Pop5dInstruction>()});
   opcode_mapping.insert({0x5e, std::make_unique<Pop5eInstruction>()});
   opcode_mapping.insert({0x5f, std::make_unique<Pop5fInstruction>()});
+  opcode_mapping.insert({0x68, std::make_unique<Push68Instruction>()});
   opcode_mapping.insert({0x8a, std::make_unique<Mov8aInstruction>()});
   opcode_mapping.insert({0x8e, std::make_unique<Mov8eInstruction>()});
   opcode_mapping.insert({0xb0, std::make_unique<MovB0Instruction>()});
