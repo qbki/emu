@@ -121,6 +121,10 @@ public:
   void gs(std::uint16_t value) { _edi.set(value); }
 
 
+  [[nodiscard]] bool df() const { return _df.get(); }
+  void df(bool value) { _df.set(value); }
+
+
   [[nodiscard]] std::uint32_t ip() const { return _ip.get(); };
   void ip(std::uint32_t value) { _ip.set(value); };
   void inc_ip() { _ip.set(_ip.get() + 1); }
@@ -450,6 +454,8 @@ private:
 
   utils::Setter<std::uint32_t> _ip;
   utils::Setter<std::uint32_t> _flags;
+
+  utils::Setter<bool> _df;
 
   std::vector<std::uint8_t> _memory {};
   std::vector<std::uint8_t> _drive {};
