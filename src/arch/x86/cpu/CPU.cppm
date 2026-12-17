@@ -19,6 +19,7 @@ public:
 
   CPU() {
     _memory.resize(1024 * 1024);
+    _esp.set(0xfffe);
     _ip.set(COM_START);
   }
 
