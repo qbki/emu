@@ -178,7 +178,7 @@ public:
         auto disp = cpu.get_mem_byte();
         cpu.inc_ip();
         return {start_address,
-                cpu.get_opcodes(start_address, 4),
+                cpu.get_opcodes(start_address, 3),
                 std::format("mov {}, {}", CPU::format_rm_16(rm_a), CPU::format_mem_01(rm_b, disp))};
         break;
       }
