@@ -124,6 +124,18 @@ public:
   [[nodiscard]] bool df() const { return _df.get(); }
   void df(bool value) { _df.set(value); }
 
+  [[nodiscard]] bool zf() const { return _zf.get(); }
+  void zf(bool value) { _zf.set(value); }
+
+  [[nodiscard]] bool sf() const { return _sf.get(); }
+  void sf(bool value) { _sf.set(value); }
+
+  [[nodiscard]] bool cf() const { return _cf.get(); }
+  void cf(bool value) { _cf.set(value); }
+
+  [[nodiscard]] bool of() const { return _of.get(); }
+  void of(bool value) { _of.set(value); }
+
 
   [[nodiscard]] std::uint32_t ip() const { return _ip.get(); };
   void ip(std::uint32_t value) { _ip.set(value); };
@@ -406,6 +418,12 @@ public:
 
   utils::Setter<std::uint32_t>& setter_ip() { return _ip; };
 
+  utils::Setter<bool>& setter_cf() { return _cf; };
+  utils::Setter<bool>& setter_sf() { return _sf; };
+  utils::Setter<bool>& setter_zf() { return _zf; };
+  utils::Setter<bool>& setter_df() { return _df; };
+  utils::Setter<bool>& setter_of() { return _of; };
+
   std::vector<std::uint8_t> get_opcodes(std::uint32_t start_address, int size) {
     return {_memory.begin() + start_address, _memory.begin() + start_address + size};
   }
@@ -456,6 +474,10 @@ private:
   utils::Setter<std::uint32_t> _flags;
 
   utils::Setter<bool> _df;
+  utils::Setter<bool> _zf;
+  utils::Setter<bool> _sf;
+  utils::Setter<bool> _cf;
+  utils::Setter<bool> _of;
 
   std::vector<std::uint8_t> _memory {};
   std::vector<std::uint8_t> _drive {};

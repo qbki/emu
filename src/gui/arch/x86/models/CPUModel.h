@@ -33,6 +33,12 @@ class CPUModel : public QObject {
 
   Q_PROPERTY(std::uint32_t ip READ ip WRITE setIp NOTIFY ipChanged)
 
+  Q_PROPERTY(bool cf READ cf WRITE setCf NOTIFY cfChanged)
+  Q_PROPERTY(bool sf READ sf WRITE setSf NOTIFY sfChanged)
+  Q_PROPERTY(bool zf READ zf WRITE setZf NOTIFY zfChanged)
+  Q_PROPERTY(bool df READ df WRITE setDf NOTIFY dfChanged)
+  Q_PROPERTY(bool of READ of WRITE setOf NOTIFY ofChanged)
+
 public:
   CPUModel(QObject *parent = nullptr);
   CPUModel(const CPUModel&) = delete;
@@ -89,6 +95,23 @@ public:
   [[nodiscard]] std::uint32_t ip() const;
   void setIp(std::uint32_t v);
 
+
+  [[nodiscard]] bool cf() const;
+  void setCf(bool v);
+
+  [[nodiscard]] bool sf() const;
+  void setSf(bool v);
+
+  [[nodiscard]] bool zf() const;
+  void setZf(bool v);
+
+  [[nodiscard]] bool df() const;
+  void setDf(bool v);
+
+  [[nodiscard]] bool of() const;
+  void setOf(bool v);
+
+
   arch::x86::CPU& cpu();
 
   Q_INVOKABLE void tick();
@@ -113,6 +136,12 @@ signals:
   void gsChanged(std::uint16_t value);
 
   void ipChanged(std::uint32_t value);
+
+  void cfChanged(bool value);
+  void sfChanged(bool value);
+  void zfChanged(bool value);
+  void dfChanged(bool value);
+  void ofChanged(bool value);
 
 private:
   std::unique_ptr<arch::x86::CPU> _cpu;

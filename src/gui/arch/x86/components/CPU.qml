@@ -28,6 +28,12 @@ Item {
 
     ipId.reset();
 
+    cfId.reset();
+    sfId.reset();
+    zfId.reset();
+    dfId.reset();
+    ofId.reset();
+
     root.model.tick();
   }
 
@@ -81,16 +87,39 @@ Item {
 
     id: rootFlag
 
+    function reset() {
+      captionId.color = "black";
+      valueId.color = "black";
+    }
+
     Text {
+      id: captionId
       text: rootFlag.caption
       horizontalAlignment: Text.AlignRight
       font.family: "monospace"
+      font.pointSize: 14
       ToolTip.text: rootFlag.tooltip
     }
 
     Text {
+      id: valueId
       text: Number(rootFlag.value)
       font.family: "monospace"
+      font.pointSize: 14
+    }
+
+    onValueChanged: {
+      if (inner.isTouched && rootFlag.value !== inner.savedValue) {
+        valueId.color = "red";
+      }
+      inner.isTouched = true;
+      inner.savedValue = rootFlag.value;
+    }
+
+    QtObject {
+      id: inner
+      property bool isTouched: false;
+      property var savedValue: 0;
     }
   }
 
@@ -198,6 +227,43 @@ Item {
         id: ipId
         caption: "IP"
         value: root.model.ip
+      }
+    }
+
+    RowLayout {
+      Flag {
+        id: cfId
+        caption: "C"
+        value: root.model.cf
+        tooltip: "Carry Flag"
+      }
+
+      Flag {
+        id: sfId
+        caption: "S"
+        value: root.model.sf
+        tooltip: "Sign Flag"
+      }
+
+      Flag {
+        id: zfId
+        caption: "Z"
+        value: root.model.zf
+        tooltip: "Zero Flag"
+      }
+
+      Flag {
+        id: dfId
+        caption: "D"
+        value: root.model.df
+        tooltip: "Direction Flag"
+      }
+
+      Flag {
+        id: ofId
+        caption: "O"
+        value: root.model.of
+        tooltip: "Overflow Flag"
       }
     }
   }

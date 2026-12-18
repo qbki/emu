@@ -1,4 +1,5 @@
 #include "CPUModel.h"
+#include <cstdio>
 #include <memory>
 #include <vector>
 #include <print>
@@ -87,6 +88,31 @@ CPUModel::CPUModel(QObject *parent)
     [this](auto value) { this->ipChanged(value); }
   );
   _cpu->setter_ip().add(ip_fn);
+
+  auto cf_fn = std::make_shared<std::function<void(bool)>>(
+    [this](auto value) { this->cfChanged(value); }
+  );
+  _cpu->setter_cf().add(cf_fn);
+
+  auto sf_fn = std::make_shared<std::function<void(bool)>>(
+    [this](auto value) { this->sfChanged(value); }
+  );
+  _cpu->setter_sf().add(sf_fn);
+
+  auto zf_fn = std::make_shared<std::function<void(bool)>>(
+    [this](auto value) { this->zfChanged(value); }
+  );
+  _cpu->setter_zf().add(zf_fn);
+
+  auto df_fn = std::make_shared<std::function<void(bool)>>(
+    [this](auto value) { this->dfChanged(value); }
+  );
+  _cpu->setter_df().add(df_fn);
+
+  auto of_fn = std::make_shared<std::function<void(bool)>>(
+    [this](auto value) { this->ofChanged(value); }
+  );
+  _cpu->setter_of().add(of_fn);
 }
 
 
@@ -301,6 +327,76 @@ CPUModel::setIp(std::uint32_t value) {
   if (value == _cpu->ip()) return;
   _cpu->ip(value);
   ipChanged(_cpu->ip());
+}
+
+
+bool
+CPUModel::cf() const {
+  return _cpu->cf();
+}
+
+
+void
+CPUModel::setCf(bool value) {
+  if (value == _cpu->cf()) return;
+  _cpu->cf(value);
+  cfChanged(_cpu->cf());
+}
+
+
+bool
+CPUModel::sf() const {
+  return _cpu->sf();
+}
+
+
+void
+CPUModel::setSf(bool value) {
+  if (value == _cpu->sf()) return;
+  _cpu->sf(value);
+  sfChanged(_cpu->sf());
+}
+
+
+bool
+CPUModel::zf() const {
+  return _cpu->zf();
+}
+
+
+void
+CPUModel::setZf(bool value) {
+  if (value == _cpu->zf()) return;
+  _cpu->zf(value);
+  zfChanged(_cpu->zf());
+}
+
+
+bool
+CPUModel::df() const {
+  return _cpu->df();
+}
+
+
+void
+CPUModel::setDf(bool value) {
+  if (value == _cpu->df()) return;
+  _cpu->df(value);
+  dfChanged(_cpu->df());
+}
+
+
+bool
+CPUModel::of() const {
+  return _cpu->of();
+}
+
+
+void
+CPUModel::setOf(bool value) {
+  if (value == _cpu->of()) return;
+  _cpu->of(value);
+  ofChanged(_cpu->of());
 }
 
 
